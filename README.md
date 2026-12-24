@@ -93,3 +93,23 @@ flutter run
 - go_router
 - SQLite (sqflite)
 - Git & GitHub
+
+
+### Day 2 — 2026.12.24 (Continued)
+
+- Implemented Cargo model, status and history.
+- Added cargo tracking code validation.
+- Implemented automatic pricing (3300 MNT/kg).
+- Created Firestore Cargo Repository.
+- Implemented user cargo registration and listing.
+- Added cargo detail, edit and delete functions.
+- Created Admin Dashboard.
+- Implemented cargo search and status filtering.
+- Added weight registration and automatic price calculation.
+- Implemented cargo status transitions.
+- Configured Firestore Security Rules.
+- Added 17 unit tests and 1 widget test.
+
+### Screenshots
+
+Screenshots are available in the `screenshots/` folder.

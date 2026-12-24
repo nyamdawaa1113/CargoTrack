@@ -6,6 +6,9 @@ import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/user/user_home_screen.dart';
 import '../../screens/admin/admin_home_screen.dart';
+import '../../screens/user/add_cargo_screen.dart';
+import '../../models/cargo_model.dart';
+import '../../screens/user/cargo_detail_screen.dart';
 
 class AppRouter {
   static GoRouter create(AuthProvider auth) {
@@ -69,6 +72,18 @@ class AppRouter {
           path: '/user',
           builder: (context, state) =>
           const UserHomeScreen(),
+        ),
+        GoRoute(
+          path: '/user/cargo-detail',
+          builder: (context, state) {
+            final cargo = state.extra as CargoModel;
+
+            return CargoDetailScreen(cargo: cargo);
+          },
+        ),
+        GoRoute(
+          path: '/user/add-cargo',
+          builder: (context, state) => const AddCargoScreen(),
         ),
         GoRoute(
           path: '/admin',

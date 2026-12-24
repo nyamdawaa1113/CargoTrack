@@ -7,6 +7,8 @@ import 'firebase_options.dart';
 import 'data/repositories/auth_repository.dart';
 import 'providers/auth_provider.dart';
 import 'core/router/app_router.dart';
+import 'data/repositories/cargo_repository.dart';
+import 'providers/cargo_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,9 +20,20 @@ Future<void> main() async {
   final authProvider = AuthProvider(AuthRepository());
 
   runApp(
-    ChangeNotifierProvider.value(
-      value: authProvider,
-      child: CargoTrackApp(authProvider: authProvider),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(
+          value: authProvider,
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CargoProvider(
+            CargoRepository(),
+          ),
+        ),
+      ],
+      child: CargoTrackApp(
+        authProvider: authProvider,
+      ),
     ),
   );
 }
