@@ -1,62 +1,72 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 
-void main() {
-  runApp(const CargoTrackApp());
+import 'firebase_options.dart';
+import 'data/repositories/auth_repository.dart';
+import 'providers/auth_provider.dart';
+import 'core/router/app_router.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  final authProvider = AuthProvider(AuthRepository());
+
+  runApp(
+    ChangeNotifierProvider.value(
+      value: authProvider,
+      child: CargoTrackApp(authProvider: authProvider),
+    ),
+  );
 }
 
-class CargoTrackApp extends StatelessWidget {
-  const CargoTrackApp({super.key});
+class CargoTrackApp extends StatefulWidget {
+  final AuthProvider authProvider;
+
+  const CargoTrackApp({
+    super.key,
+    required this.authProvider,
+  });
+
+  @override
+  State<CargoTrackApp> createState() => _CargoTrackAppState();
+}
+
+class _CargoTrackAppState extends State<CargoTrackApp> {
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    _router = AppRouter.create(widget.authProvider);
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'CargoTrack',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
+          seedColor: const Color(0xFF2364AA),
         ),
         useMaterial3: true,
-      ),
-      home: const WelcomeScreen(),
-    );
-  }
-}
-
-class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('CargoTrack'),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.local_shipping_outlined,
-              size: 80,
-              color: Colors.blue,
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'Welcome to CargoTrack',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              'Track your cargo easily.',
-            ),
-          ],
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
         ),
       ),
+      routerConfig: _router,
     );
   }
 }

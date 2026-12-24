@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "946036423684",
+    "project_id": "cargotrack-757e6",
+    "storage_bucket": "cargotrack-757e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:946036423684:android:87444803a333ea66ae4951",
+        "android_client_info": {
+          "package_name": "mn.edu.student.cargo_track"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNOaVldtIZ7CWjj8ayiw8zMq-Qer8rDug"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
